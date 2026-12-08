@@ -7,11 +7,12 @@ import {
   useParams
 } from "react-router-dom";
 
-import { Provider } from "react-redux";
+import { Provider, useSelector } from "react-redux";
 import { store } from "./redux/store";
 
 import Navbar from "./components/Navbar";
 import PostList from "./components/PostList";
+import PostDetails from "./components/PostDetails";
 import CreatePost from "./components/CreatePost";
 import EditPost from "./components/EditPost";
 import Users from "./components/Users";
@@ -22,7 +23,7 @@ import "./styles/App.css";
 const UserPosts = () => {
   const { userId } = useParams();
 
-  const users = store.getState().social.users;
+  const users = useSelector(state => state.social.users);
   const user = users.find(u => u.id === userId);
 
   return (
@@ -58,11 +59,33 @@ const App = () => {
           <main>
             <Routes>
               <Route path="/" element={<Home />} />
+
               <Route path="/users" element={<Users />} />
-              <Route path="/users/:userId" element={<UserPosts />} />
-              <Route path="/notifications" element={<Notifications />} />
-              <Route path="/create-post" element={<CreatePost />} />
-              <Route path="/edit-post/:id" element={<EditPost />} />
+
+              <Route
+                path="/users/:userId"
+                element={<UserPosts />}
+              />
+
+              <Route
+                path="/notifications"
+                element={<Notifications />}
+              />
+
+              <Route
+                path="/create-post"
+                element={<CreatePost />}
+              />
+
+              <Route
+                path="/posts/:id"
+                element={<PostDetails />}
+              />
+
+              <Route
+                path="/edit-post/:id"
+                element={<EditPost />}
+              />
             </Routes>
           </main>
         </div>
